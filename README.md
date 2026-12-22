@@ -1,20 +1,57 @@
 # Indian EdTech Market Analysis — 2026
 
-A research-led dashboard and Jupyter analysis of India's EdTech market.
+A research-led project containing an interactive dashboard, source workbook and step-by-step Python analysis.
 
 ## Project structure
-- `dashboard/index.html` — interactive dashboard (Plotly charts; internet required for chart library)
-- `data/Indian_EdTech_Market_Analysis_2026.xlsx` — source workbook
-- `notebooks/Indian_EdTech_Analysis_Simple.ipynb` — step-by-step notebook
 
-## Open the dashboard
-Open `dashboard/index.html` in a modern browser. For interactive charts, an internet connection is required because Plotly is loaded from a CDN.
+```text
+Indian-EdTech-Market-Analysis-2026/
+├── dashboard/
+│   └── index.html
+├── data/
+│   └── Indian_EdTech_Market_Analysis_2026.xlsx
+├── notebooks/
+│   └── Indian_EdTech_Analysis_Simple.ipynb
+├── index.html
+├── README.md
+└── requirements.txt
+```
 
-## Key research safeguards
-- Market estimates are shown with publisher and scope labels; incompatible scopes are not averaged.
-- Forecasts are clearly identified as forecasts, not observed actuals.
-- Funding comparison contrasts full-year 2021 with Jan–Aug 2026, a partial year.
-- Company list is an illustrative research list, not a market-share ranking.
-- No customer reviews were collected in the workbook; sentiment analysis is not claimed.
+## View the dashboard
 
-Research cut-off recorded in the workbook: 18 December 2026.
+- **Live dashboard (GitHub Pages):** https://ganesh9193singh-sketch.github.io/Indian-EdTech-Market-Analysis-2026/
+- **Dashboard source:** [dashboard/index.html](dashboard/index.html)
+
+The root `index.html` forwards visitors to the dashboard folder. The charts use Plotly from a CDN, so an internet connection is required.
+
+## Run the Jupyter Notebook
+
+1. Download or clone this repository.
+2. Install the dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. Start Jupyter Notebook from the project folder:
+
+   ```bash
+   jupyter notebook
+   ```
+
+4. Open `notebooks/Indian_EdTech_Analysis_Simple.ipynb` and run the cells from top to bottom.
+
+The notebook automatically looks for the Excel workbook in the project's `data/` folder or beside the notebook.
+
+## Research and interpretation notes
+
+- Market estimates are shown with their publisher and scope; differently defined categories are not averaged.
+- Forecasts are labelled as projections, not observed actual results.
+- The funding comparison contrasts full-year 2021 with January–August 2026, which is a partial-year period.
+- The company list is an illustrative research landscape, not a market-share ranking.
+- The workbook's customer-review sheet contains no usable real customer reviews; therefore, the project does not claim to have performed sentiment analysis.
+- Research cut-off recorded in the workbook: **18 December 2026**.
+
+## Tools
+
+Python, pandas, Matplotlib, Jupyter Notebook, Excel and Plotly.js.

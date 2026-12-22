@@ -1,139 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Interactive Indian EdTech Market Analysis 2026 dashboard.">
-<title>Indian EdTech Market Intelligence | 2026</title>
-<script>
-(function loadPlotly(){
-  const sources = [
-    "https://cdn.plot.ly/plotly-2.35.2.min.js",
-    "https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js"
-  ];
-  let i = 0;
-  function next(){
-    if(i >= sources.length){ document.documentElement.classList.add("charts-unavailable"); return; }
-    const s = document.createElement("script");
-    s.src = sources[i++];
-    s.onload = () => { window.dispatchEvent(new Event("plotly-ready")); };
-    s.onerror = next;
-    document.head.appendChild(s);
-  }
-  next();
-})();
-</script>
-<style>
-:root{--navy:#101d3a;--navy2:#172b52;--ink:#17233d;--muted:#71809b;--line:#e7edf5;--bg:#f4f7fc;--blue:#3978f6;--cyan:#16b8c8;--violet:#8661ed;--orange:#f49a38;--green:#19ad86;--pink:#e56aa8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-.wrap{max-width:1500px;margin:auto;padding:24px 28px 42px}
-.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#101d3a 0%,#172d56 55%,#234d84 100%);border-radius:24px;padding:34px 38px;color:#fff;box-shadow:0 18px 40px rgba(22,43,81,.18)}
-.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}.hero:before{width:340px;height:340px;right:-70px;top:-210px;background:rgba(62,143,255,.22)}.hero:after{width:240px;height:240px;right:210px;bottom:-190px;background:rgba(20,208,202,.16)}
-.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:1}
-.brand{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#b7d2ff;font-weight:800}
-.pill{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.09);padding:8px 13px;border-radius:30px;font-size:12px;color:#e7efff}
-h1{font-size:clamp(28px,4vw,44px);line-height:1.12;margin:18px 0 10px;letter-spacing:-1.2px;position:relative;z-index:1}
-.hero p{max-width:850px;color:#d0def4;line-height:1.65;margin:0;font-size:14px;position:relative;z-index:1}
-.hero-bottom{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;position:relative;z-index:1}.tag{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:8px 11px;color:#eaf2ff;font-size:11px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:30px 2px 14px}.section-head h2{margin:0;font-size:19px;letter-spacing:-.3px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
-.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:20px}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px 18px;box-shadow:0 7px 20px rgba(28,52,91,.045);position:relative;overflow:hidden;min-height:126px}
-.kpi:after{content:"";position:absolute;width:90px;height:90px;right:-35px;top:-35px;border-radius:50%;background:var(--tint)}
-.kpi-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}.kpi-label{font-size:11px;color:#75839c;font-weight:700;letter-spacing:.5px;text-transform:uppercase}.kpi-icon{width:30px;height:30px;border-radius:10px;background:var(--tint);display:grid;place-items:center;color:var(--accent);font-weight:900}
-.kpi-value{font-size:27px;font-weight:850;letter-spacing:-1px;margin-top:13px;color:var(--accent);position:relative;z-index:1}.kpi-note{font-size:11px;color:#8290a6;margin-top:4px;position:relative;z-index:1}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 12px;box-shadow:0 7px 20px rgba(28,52,91,.045);min-width:0}
-.panel.span-7{grid-column:span 7}.panel.span-5{grid-column:span 5}.panel.span-6{grid-column:span 6}.panel.span-12{grid-column:span 12}
-.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:4px}.panel h3{margin:0;font-size:14px;font-weight:800}.panel .hint{color:#8996aa;font-size:11px;margin-top:5px;line-height:1.4}.chart{height:315px;width:100%}.chart.tall{height:355px}
-.legend-note{font-size:11px;color:#7d8ba2;line-height:1.55;margin:2px 2px 10px}
-.insight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.insight{border:1px solid var(--line);border-radius:15px;padding:16px;background:linear-gradient(145deg,#fff,#f9fbff)}.insight .n{font-size:11px;color:var(--blue);font-weight:900;letter-spacing:1px}.insight h4{font-size:13px;margin:8px 0 6px}.insight p{font-size:12px;color:#71809a;line-height:1.55;margin:0}
-.company-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.company{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfcff}.company strong{font-size:12px;display:block}.company span{font-size:10px;color:#8190a8;display:block;margin-top:5px;line-height:1.4}
-.source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.source{padding:11px 12px;border:1px solid var(--line);border-radius:11px}.source a{color:#356fe1;font-size:11px;font-weight:750;text-decoration:none}.source a:hover{text-decoration:underline}.source small{display:block;color:#8290a6;font-size:10px;margin-top:4px;line-height:1.4}
-.footer{margin-top:22px;padding:18px 4px 0;border-top:1px solid #dfe6f0;color:#8491a6;font-size:10px;line-height:1.7}
-.filter-row{display:flex;gap:8px;align-items:center}.filter-row label{font-size:11px;color:#7d8ba2}.filter-row select{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:white;color:var(--ink);font-size:11px}
-#chartError{display:none;background:#fff7e9;border:1px solid #f7dfb7;border-radius:12px;padding:13px;color:#8a5b14;font-size:12px;margin-top:15px}.charts-unavailable #chartError{display:block}
-@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.panel.span-7,.panel.span-5{grid-column:span 6}}
-@media(max-width:720px){.wrap{padding:13px}.hero{padding:25px 21px;border-radius:18px}.topline{align-items:flex-start;flex-direction:column}h1{font-size:30px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.kpi{padding:14px;min-height:116px}.kpi-value{font-size:23px}.panel.span-7,.panel.span-5,.panel.span-6,.panel.span-12{grid-column:span 12}.chart{height:285px}.insight-grid{grid-template-columns:1fr}.company-list{grid-template-columns:repeat(2,1fr)}.source-list{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="0; url=dashboard/">
+  <link rel="canonical" href="dashboard/">
+  <title>Indian EdTech Market Analysis — 2026</title>
+  <script>window.location.replace("dashboard/");</script>
 </head>
 <body>
-<div class="wrap">
-<header class="hero">
-  <div class="topline"><div class="brand">Market intelligence · India</div><div class="pill">Research cut-off · 18 December 2026</div></div>
-  <h1>Indian EdTech Market<br>Analysis 2026</h1>
-  <p>A data-led view of market estimates, sector funding, company segments and emerging industry themes. The dashboard keeps different market definitions separate and distinguishes published forecasts from observed or calculated figures.</p>
-  <div class="hero-bottom"><span class="tag">📊 Market sizing</span><span class="tag">💡 Industry trends</span><span class="tag">🏢 Company landscape</span><span class="tag">🔎 Source transparency</span></div>
-</header>
-
-<section class="kpis">
-  <article class="kpi" style="--accent:#3978f6;--tint:#eaf1ff"><div class="kpi-top"><span class="kpi-label">2025 EdTech estimates</span><span class="kpi-icon">₹</span></div><div class="kpi-value">$3.63–6.50bn</div><div class="kpi-note">IMARC / IBEF vs GlobalData</div></article>
-  <article class="kpi" style="--accent:#13a7b8;--tint:#e6f9fb"><div class="kpi-top"><span class="kpi-label">IMARC growth</span><span class="kpi-icon">↗</span></div><div class="kpi-value">+26.7%</div><div class="kpi-note">2025 to 2026 · calculated estimate change</div></article>
-  <article class="kpi" style="--accent:#e88a2e;--tint:#fff2e3"><div class="kpi-top"><span class="kpi-label">Funding comparison</span><span class="kpi-icon">↓</span></div><div class="kpi-value">−95.0%</div><div class="kpi-note">$4.3bn in 2021 vs $214m Jan–Aug 2026</div></article>
-  <article class="kpi" style="--accent:#8060e8;--tint:#f0ecff"><div class="kpi-top"><span class="kpi-label">M&A / listings</span><span class="kpi-icon">◎</span></div><div class="kpi-value">94 / 7</div><div class="kpi-note">Acquisitions / public listings · 2021–2026 YTD</div></article>
-  <article class="kpi" style="--accent:#1a9c75;--tint:#e7f8f1"><div class="kpi-top"><span class="kpi-label">Reviews collected</span><span class="kpi-icon">★</span></div><div class="kpi-value">0</div><div class="kpi-note">No customer sentiment claims made</div></article>
-</section>
-
-<div class="section-head"><div><h2>Market overview</h2><p>Published estimates are shown with their own category and publisher labels.</p></div></div>
-<section class="grid">
-  <article class="panel span-7"><div class="panel-head"><div><h3>2025 market estimates by scope</h3><div class="hint">USD billion · not directly comparable; hover for publisher and scope notes</div></div></div><div id="marketChart" class="chart tall"></div><div class="legend-note">The India EdTech-only estimates (IMARC / IBEF and GlobalData) are shown separately. E-learning and EdTech + Smart Classrooms have broader or different scopes and should not be combined.</div></article>
-  <article class="panel span-5"><div class="panel-head"><div><h3>Forecast pathways</h3><div class="hint">Reported market forecasts · endpoints differ by category</div></div></div><div id="forecastChart" class="chart tall"></div><div class="legend-note">Forecast values are publisher projections, not actual future outcomes. Each series retains its own category definition.</div></article>
-  <article class="panel span-6"><div class="panel-head"><div><h3>Funding environment</h3><div class="hint">USD million · 2026 covers January–August only</div></div></div><div id="fundingChart" class="chart"></div></article>
-  <article class="panel span-6"><div class="panel-head"><div><h3>Company landscape by primary segment</h3><div class="hint">Count of companies in the workbook's illustrative company list</div></div></div><div id="segmentChart" class="chart"></div></article>
-  <article class="panel span-6"><div class="panel-head"><div><h3>Industry trend priorities</h3><div class="hint">Priority labels from the research workbook · qualitative classification</div></div></div><div id="trendChart" class="chart"></div></article>
-  <article class="panel span-6"><div class="panel-head"><div><h3>Sector activity snapshot</h3><div class="hint">Reported Tracxn figures, 2021–2026 year-to-date</div></div></div><div id="activityChart" class="chart"></div></article>
-</section>
-<div id="chartError">Charts could not load because the chart library CDN is unavailable. Check your internet connection and refresh this page. The dashboard content and research notes remain available.</div>
-
-<div class="section-head"><div><h2>What the data suggests</h2><p>Interpretations are separated from reported values and calculations.</p></div></div>
-<section class="insight-grid">
-  <article class="insight"><div class="n">01 · MARKET SIZING</div><h4>Scope explains much of the difference</h4><p>For 2025, the two EdTech-labelled estimates in this workbook are $3.63bn and $6.50bn. E-learning and smart-classroom estimates cover different categories, so a single averaged market size would be misleading.</p></article>
-  <article class="insight"><div class="n">02 · CAPITAL CYCLE</div><h4>Funding is far below the 2021 peak</h4><p>Reported funding moves from about $4.3bn in full-year 2021 to $214m in the first eight months of 2026. This is a partial-year funding-flow comparison, not market revenue.</p></article>
-  <article class="insight"><div class="n">03 · LEARNER OUTCOMES</div><h4>Growth should be assessed beyond adoption</h4><p>Hybrid delivery, AI-enabled learning, regional-language access and trust are important themes. App usage or enrolment alone does not prove improved learning outcomes.</p></article>
-</section>
-
-<div class="section-head"><div><h2>Company landscape</h2><p>Companies and segments listed in the source workbook; this is not a market-share ranking.</p></div></div>
-<section class="company-list" id="companyList"></section>
-
-<div class="section-head"><div><h2>Sources & research notes</h2><p>Use the source IDs to trace key figures back to the workbook.</p></div></div>
-<section class="panel">
-  <div class="source-list" id="sourceList"></div>
-  <div class="footer"><strong>Methodology and limitations:</strong> Published market estimates use different scopes and methodologies; do not average them. Forecasts are not observed actuals. The 2025–2026 IMARC change is calculated from published estimates. Funding comparison uses a full-year 2021 figure and a partial-year Jan–Aug 2026 figure. Company data is a research starting list and current operating status should be independently verified. The Customer_Reviews sheet contains no real collected reviews; sentiment analysis is therefore not reported. Research cut-off stated in the workbook: 18 December 2026.</div>
-</section>
-</div>
-
-<script id="dashboard-data" type="application/json">{"market": [{"publisher": "IMARC / IBEF", "category": "India EdTech", "year": "2025", "value": 3.63, "unit": "USD billion", "scope": "EdTech", "source": "S01; S02", "note": "Reported market estimate; forecast scope may vary."}, {"publisher": "IMARC", "category": "India EdTech", "year": "2026", "value": 4.6, "unit": "USD billion", "scope": "EdTech", "source": "S02", "note": "Estimate for 2026; same report series as S02."}, {"publisher": "IMARC", "category": "India EdTech", "year": "2034", "value": 33.31, "unit": "USD billion", "scope": "EdTech", "source": "S02", "note": "Forecast, not observed actual."}, {"publisher": "GlobalData", "category": "India EdTech", "year": "2025", "value": 6.5, "unit": "USD billion", "scope": "EdTech (GlobalData definition)", "source": "S03", "note": "Different estimate/methodology; do not average with IMARC."}, {"publisher": "IMARC", "category": "India E-learning", "year": "2025", "value": 9.13, "unit": "USD billion", "scope": "E-learning", "source": "S04", "note": "Broader/different category; separate series."}, {"publisher": "IMARC", "category": "India E-learning", "year": "2034", "value": 23.18, "unit": "USD billion", "scope": "E-learning", "source": "S04", "note": "Forecast; separate from EdTech series."}, {"publisher": "MarketsandMarkets", "category": "India EdTech + Smart Classrooms", "year": "2025", "value": 8.8785, "unit": "USD billion", "scope": "EdTech + smart classrooms", "source": "S05", "note": "Includes smart classrooms; separate scope."}, {"publisher": "MarketsandMarkets", "category": "India EdTech + Smart Classrooms", "year": "2030", "value": 19.004, "unit": "USD billion", "scope": "EdTech + smart classrooms", "source": "S05", "note": "Forecast; separate scope."}, {"publisher": "IBEF", "category": "Overall Indian education industry", "year": "FY25", "value": 225.0, "unit": "USD billion", "scope": "Entire education sector", "source": "S08", "note": "Not EdTech-only; do not compare directly."}, {"publisher": "IBEF", "category": "Overall Indian education industry", "year": "FY30", "value": 313.0, "unit": "USD billion", "scope": "Entire education sector", "source": "S08", "note": "Forecast; not EdTech-only."}], "companies": [{"company": "Physics Wallah", "segment": "Test preparation / K-12 / higher education", "model": "Online + offline centres", "offering": "Competitive exam preparation, school and higher education courses", "source": "S02; S05", "note": "Company named among major India EdTech market participants in IMARC."}, {"company": "BYJU'S", "segment": "K-12 / test preparation", "model": "Digital learning platform", "offering": "School learning and exam preparation", "source": "S02", "note": "Listed as a key player in IMARC market report; business status/operations require separate current verification."}, {"company": "Unacademy", "segment": "Test preparation / learning", "model": "Online + franchise/offline model", "offering": "Competitive exam preparation and structured courses", "source": "S02; S06", "note": "Named by IMARC; Fortune reports Unacademy acquisition by upGrad in July 2026."}, {"company": "Vedantu", "segment": "K-12 / test preparation", "model": "Online / live learning", "offering": "School tuition and exam preparation", "source": "S02", "note": "Listed as a key player in IMARC market report."}, {"company": "LEAD School", "segment": "School education technology (B2B)", "model": "Institution-focused / school solutions", "offering": "Technology-enabled school learning solutions", "source": "S02", "note": "Listed as a key player in IMARC market report."}, {"company": "upGrad", "segment": "Higher education / professional upskilling", "model": "Online / university partnerships", "offering": "Professional learning and higher education", "source": "S02; S06", "note": "Named by IMARC; Fortune reports acquisition of Unacademy in an all-stock deal cleared in July 2026."}, {"company": "Udemy", "segment": "Professional / skills learning", "model": "Online marketplace", "offering": "Professional and technical courses", "source": "S02", "note": "Listed by IMARC as a key player operating in India; global platform."}, {"company": "Coursera", "segment": "Higher education / professional skills", "model": "Online platform / institutional partnerships", "offering": "University and professional courses", "source": "S02", "note": "Listed by IMARC as a key player operating in India; global platform."}], "trends": [{"trend": "Hybrid learning", "description": "Platforms and institutions combine digital learning with physical centres or school/university partnerships.", "why": "Business model shift; physical touchpoints can support engagement and trust.", "source": "S06", "priority": "High", "kpi": "Track companies' online/offline footprint and partnership announcements."}, {"trend": "Profitability over growth-at-all-costs", "description": "Industry reporting describes a shift from funding-led expansion toward profitability and sustainable business models.", "why": "Funding declined sharply from 2021 peak; firms focus on unit economics and consolidation.", "source": "S06", "priority": "High", "kpi": "Compare funding trends with revenue/profitability where public data is available."}, {"trend": "AI and adaptive learning", "description": "AI-enabled personalization and adaptive learning are cited as market growth drivers.", "why": "Potential for personalized practice and learner support; quality and privacy need evaluation.", "source": "S02", "priority": "Medium", "kpi": "Track product features and independent evidence of learning outcomes."}, {"trend": "Regional-language access", "description": "Vernacular content is described as a way to expand access beyond major metros.", "why": "Can improve accessibility for learners with different language preferences.", "source": "S02", "priority": "Medium", "kpi": "Record languages supported by selected platforms."}, {"trend": "Skills and employability", "description": "Professional upskilling and corporate learning are identified as growth areas.", "why": "Demand linked to changing workplace skills and career development.", "source": "S02; S04", "priority": "Medium", "kpi": "Separate K-12, test prep, higher education and corporate learning in analysis."}, {"trend": "Trust and learning outcomes", "description": "Reported challenges include content quality, screen fatigue, digital literacy and consumer trust.", "why": "Enrollment or app usage alone does not prove improved learning outcomes.", "source": "S02", "priority": "High", "kpi": "Review complaints and outcomes separately; avoid treating online reviews as representative."}], "sources": [{"id": "S01", "publisher": "IBEF – Education Industry Analysis", "date": "2026-08 (page updated)", "type": "India EdTech market estimate", "period": "2025", "value": "3.63", "unit": "USD billion", "limitation": "Projected 2034 value USD 33.31bn; CAGR about 28%. IBEF reproduces an IMARC estimate; treat as a reported estimate, not official government statistic.", "url": "https://www.ibef.org/industry/education-presentation"}, {"id": "S02", "publisher": "IMARC – India EdTech Market", "date": "2026 page; forecast 2026–2034", "type": "India EdTech market estimate", "period": "2025", "value": "3.63", "unit": "USD billion", "limitation": "IMARC page reports 2026 value USD 4.60bn and 2034 projection USD 33.31bn; CAGR 27.94% for 2026–2034.", "url": "https://www.imarcgroup.com/india-edtech-market"}, {"id": "S03", "publisher": "GlobalData profile (via MarketResearch.com)", "date": "2026-03-05", "type": "India EdTech market estimate", "period": "2025", "value": "6.50", "unit": "USD billion", "limitation": "Reports 2020–2025 CAGR 18.3%; pre-K-12 and K-12 segment USD 2.9bn (44.5%) in 2025. Different scope/methodology from IMARC.", "url": "https://www.marketresearch.com/GlobalData-v3648/EdTech-India-46108496/"}, {"id": "S04", "publisher": "IMARC – India E-Learning Market", "date": "2026-06-18", "type": "India E-learning market estimate", "period": "2025", "value": "9.13", "unit": "USD billion", "limitation": "E-learning scope is broader/different from EdTech category; forecast USD 23.18bn by 2034, CAGR 10.91%. Do not combine with EdTech series.", "url": "https://www.imarcgroup.com/india-e-learning-market-report"}, {"id": "S05", "publisher": "MarketsandMarkets – India EdTech and Smart Classrooms", "date": "2026-07 (page published)", "type": "EdTech + smart classrooms estimate", "period": "2025", "value": "8.8785", "unit": "USD billion", "limitation": "Forecast USD 19.004bn by 2030; CAGR 16.4%. Includes smart classrooms, so scope differs from narrower platform-focused estimates.", "url": "https://www.marketsandmarkets.com/Market-Reports/geography/educational-technology-ed-tech-market/india"}, {"id": "S06", "publisher": "Fortune India reporting Tracxn report", "date": "2026-09-03", "type": "Funding / sector maturity", "period": "2021", "value": "4300", "unit": "USD million", "limitation": "India EdTech annual funding reported at about USD 4.3bn in 2021; first eight months of 2026 reported at USD 214m. These are funding flows, not market revenue.", "url": "https://www.fortuneindia.com/business-news/indias-edtech-sector-enters-model-led-phase-as-funding-falls-listings-and-acquisitions-rise-tracxn/157357"}, {"id": "S07", "publisher": "Fortune India reporting Tracxn report", "date": "2026-09-03", "type": "M&A and listings", "period": "2021–2026 YTD", "value": "94", "unit": "acquisitions", "limitation": "Tracxn recorded 94 acquisitions and 7 public listings in the sector from 2021 to 2026 (year-to-date as reported).", "url": "https://www.fortuneindia.com/business-news/indias-edtech-sector-enters-model-led-phase-as-funding-falls-listings-and-acquisitions-rise-tracxn/157357"}, {"id": "S08", "publisher": "IBEF – Education sector India", "date": "2026 page", "type": "Overall education market (not EdTech-only)", "period": "FY25", "value": "225", "unit": "USD billion", "limitation": "Overall Indian education industry estimate; projected USD 313bn by FY30. Keep separate from EdTech market estimates.", "url": "https://www.ibef.org/industry/education-sector-india"}], "metrics": {"imarc_2025": 3.63, "globaldata_2025": 6.5, "imarc_2026": 4.6, "imarc_2034": 33.31, "elearning_2025": 9.13, "elearning_2034": 23.18, "mm_2025": 8.8785, "mm_2030": 19.004, "funding_2021": 4300, "funding_2026_partial": 214, "funding_change": -95.0, "growth_2526": 26.7, "acquisitions": 94, "listings": 7, "reviews": 0, "k12_share": 44.5}}</script>
-<script>
-const D = JSON.parse(document.getElementById("dashboard-data").textContent);
-const C = {blue:"#3978f6",cyan:"#16b8c8",violet:"#8661ed",orange:"#f49a38",green:"#19ad86",pink:"#e56aa8",navy:"#172b52",muted:"#71809b"};
-const fmt = v => Number(v).toLocaleString("en-US",{maximumFractionDigits:2});
-function baseLayout(extra={}){return Object.assign({paper_bgcolor:"rgba(0,0,0,0)",plot_bgcolor:"rgba(0,0,0,0)",font:{family:"Inter, Arial, sans-serif",color:"#6e7c95",size:11},margin:{l:55,r:18,t:15,b:55},showlegend:false,hoverlabel:{bgcolor:"#142544",font:{color:"#fff",size:11},bordercolor:"#142544"}},extra)}
-function config(){return {responsive:true,displaylogo:false,modeBarButtonsToRemove:["lasso2d","select2d"],toImageButtonOptions:{format:"png",filename:"indian-edtech-chart",height:700,width:1100,scale:2}}}
-function draw(){
- if(!window.Plotly) return;
- const edtech = D.market.filter(x=>x.year==="2025");
- const labels = edtech.map(x=>x.publisher==="IMARC / IBEF"?"IMARC / IBEF":x.publisher);
- const vals = edtech.map(x=>x.value);
- const colors = edtech.map(x=>x.category==="India EdTech"?C.blue:(x.category==="India E-learning"?C.violet:C.orange));
- Plotly.newPlot("marketChart",[{type:"bar",orientation:"h",y:labels,x:vals,marker:{color:colors,line:{color:"#fff",width:1},cornerradius:7},text:vals.map(v=>"$"+fmt(v)+"bn"),textposition:"outside",cliponaxis:false,customdata:edtech.map(x=>[x.category,x.scope,x.source,x.note]),hovertemplate:"<b>%{y}</b><br>USD %{x:.2f}bn<br>Category: %{customdata[0]}<br>Scope: %{customdata[1]}<br>Source: %{customdata[2]}<br>%{customdata[3]}<extra></extra>"}],baseLayout({margin:{l:190,r:65,t:15,b:40},xaxis:{title:"USD billion",gridcolor:"#edf1f7",zeroline:false},yaxis:{autorange:"reversed",automargin:true},bargap:.38}),config());
- const forecast=[{name:"EdTech · IMARC",y:[2025,2034],v:[3.63,33.31],color:C.blue},{name:"E-learning · IMARC",y:[2025,2034],v:[9.13,23.18],color:C.violet},{name:"EdTech + Smart Classrooms · M&M",y:[2025,2030],v:[8.8785,19.004],color:C.orange}];
- const ftraces=forecast.map(f=>({type:"scatter",mode:"lines+markers+text",name:f.name,x:f.y,y:f.v,line:{color:f.color,width:4},marker:{size:10,color:f.color,line:{color:"#fff",width:2}},text:f.v.map(v=>"$"+fmt(v)),textposition:"top center",hovertemplate:"<b>"+f.name+"</b><br>Year %{x}<br>USD %{y:.2f}bn<extra></extra>"}));
- Plotly.newPlot("forecastChart",ftraces,baseLayout({showlegend:true,legend:{orientation:"h",y:-.22,font:{size:9}},margin:{l:55,r:20,t:25,b:75},xaxis:{title:"Year",dtick:1,gridcolor:"#f0f3f8"},yaxis:{title:"USD billion",gridcolor:"#edf1f7",rangemode:"tozero"}}),config());
- Plotly.newPlot("fundingChart",[{type:"bar",x:["2021 · full year","2026 · Jan–Aug"],y:[4300,214],marker:{color:[C.blue,C.orange],line:{color:"#fff",width:1}},text:["$4.30bn","$214m"],textposition:"outside",cliponaxis:false,hovertemplate:"%{x}<br>USD %{y:,.0f}m<extra></extra>"}],baseLayout({margin:{l:55,r:25,t:30,b:55},yaxis:{title:"USD million",gridcolor:"#edf1f7"},xaxis:{tickfont:{size:10}}}),config());
- const seg={};D.companies.forEach(x=>seg[x.segment]=(seg[x.segment]||0)+1);
- const segLabels=Object.keys(seg),segVals=Object.values(seg);
- Plotly.newPlot("segmentChart",[{type:"bar",orientation:"h",y:segLabels,x:segVals,marker:{color:[C.blue,C.cyan,C.violet,C.orange,C.green,C.pink,C.navy].slice(0,segVals.length)},text:segVals.map(v=>v+" companies"),textposition:"outside",cliponaxis:false,hovertemplate:"%{y}<br>%{x} companies in list<extra></extra>"}],baseLayout({margin:{l:220,r:60,t:12,b:35},xaxis:{dtick:1,gridcolor:"#edf1f7"},yaxis:{autorange:"reversed",automargin:true},bargap:.35}),config());
- const pr={};D.trends.forEach(x=>pr[x.priority]=(pr[x.priority]||0)+1);
- const pLabels=Object.keys(pr),pVals=Object.values(pr);
- Plotly.newPlot("trendChart",[{type:"pie",labels:pLabels,values:pVals,hole:.62,sort:false,marker:{colors:[C.blue,C.orange,C.violet],line:{color:"#fff",width:3}},textinfo:"label+value",textposition:"outside",hovertemplate:"%{label}: %{value} trends<extra></extra>"}],baseLayout({margin:{l:25,r:25,t:15,b:20},showlegend:false,annotations:[{text:"Trend<br>priorities",showarrow:false,font:{size:13,color:"#263958"}}]}),config());
- Plotly.newPlot("activityChart",[{type:"bar",x:["Acquisitions","Public listings"],y:[94,7],marker:{color:[C.violet,C.cyan],line:{color:"#fff",width:1}},text:["94","7"],textposition:"outside",cliponaxis:false,hovertemplate:"%{x}: %{y}<extra></extra>"}],baseLayout({margin:{l:45,r:30,t:25,b:50},yaxis:{title:"Reported count",gridcolor:"#edf1f7",rangemode:"tozero"},xaxis:{tickfont:{size:10}}}),config());
-}
-function fillLists(){
- const companies=document.getElementById("companyList");
- D.companies.forEach(c=>{const el=document.createElement("div");el.className="company";el.innerHTML="<strong></strong><span></span>";el.querySelector("strong").textContent=c.company;el.querySelector("span").textContent=c.segment;companies.appendChild(el)});
- const src=document.getElementById("sourceList");
- D.sources.forEach(s=>{const el=document.createElement("div");el.className="source";const a=document.createElement("a");a.href=s.url||"#";a.target="_blank";a.rel="noopener noreferrer";a.textContent=s.id+" · "+s.publisher;const small=document.createElement("small");small.textContent=s.date+" · "+s.period+" · "+s.limitation;el.append(a,small);src.appendChild(el)});
-}
-fillLists();
-window.addEventListener("plotly-ready",draw);
-if(window.Plotly) draw();
-</script>
-</body></html>
+  <p>Opening the <a href="dashboard/">Indian EdTech Market Analysis dashboard</a>…</p>
+</body>
+</html>
